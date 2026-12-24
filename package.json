@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-obscura",
+  "name": "@teddyfilho1905/dsh-obscura",
   "version": "1.0.0",
   "description": "Obscura stealth browser plugin for DeepSeek Harness — headless anti-detection browsing via MCP.",
   "type": "module",

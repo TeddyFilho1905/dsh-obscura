@@ -29,7 +29,7 @@ Before installing this plugin, you must install Obscura separately:
 In DSH's plugin manager, add this Git URL:
 
 ```
-https://github.com/YOUR_USERNAME/dsh-obscura
+https://github.com/TeddyFilho1905/dsh-obscura
 ```
 
 ### Option B: Install from npm (if published)

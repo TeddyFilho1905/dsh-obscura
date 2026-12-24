@@ -1,0 +1,14 @@
+- insert:
+    - id: obscura
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: obscura
+        transport: stdio
+        command: 'C:\Program Files\0_my_progs\OBSCURA\obscura-x86_64-windows\obscura.exe'
+        args:
+          - mcp
+          - --stealth
+        env:
+          OBSCURA_ALLOW_PRIVATE_NETWORK: '1'
+          OBSCURA_WEB_SEARCH: keenable
+        failOnStartupError: true

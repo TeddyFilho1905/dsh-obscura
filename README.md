@@ -40,6 +40,22 @@ npm install @deepseek-ai/dsh-obscura
 
 Then enable the `obscura` entry in your DSH profile.
 
+## Smoke test (Windows)
+
+With the DSH CLI and Obscura installed, run from the repository root:
+
+```powershell
+powershell -NoProfile -File .\scripts\smoke-test.ps1
+```
+
+The script uses a temporary DSH home, checks the composed plugin configuration, and performs an MCP `initialize`/`tools/list` handshake with Obscura. It does not access external sites or enable private-network access.
+
+If Obscura is installed elsewhere:
+
+```powershell
+powershell -NoProfile -File .\scripts\smoke-test.ps1 -ObscuraPath "C:\path\to\obscura.exe"
+```
+
 ## What you get
 
 After enabling, these MCP tools become available to the DSH agent:
@@ -76,6 +92,7 @@ dsh-obscura/
 ├── LICENSE             # MIT license
 ├── CONTRIBUTING.md     # how to contribute
 ├── .gitignore          # git ignore rules
+├── scripts/            # Windows smoke test
 └── docs/               # Obscura documentation
 ```
 

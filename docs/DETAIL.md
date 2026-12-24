@@ -21,7 +21,6 @@ Once installed, the agent gains MCP tools prefixed `mcp__obscura__` for browser 
 ## Features enabled
 
 - **Stealth mode** (`--stealth`): fingerprint randomization, tracker blocking, anti-detection transport — reduces CAPTCHA/bot triggers
-- **Private network access** (`OBSCURA_ALLOW_PRIVATE_NETWORK=1`): reach `localhost` and LAN dev servers
 - **Web search** (`OBSCURA_WEB_SEARCH=keenable`): agent can search for pages before navigating
 - **Render**: screenshots, PDF, CSS layout, JavaScript execution
 
@@ -38,6 +37,6 @@ Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x
 ## Security notes
 
 - HTTP transport is not used; stdio only, launched per session by DSH's MCP manager
-- Loopback/RFC1918 fetches are blocked by default unless `OBSCURA_ALLOW_PRIVATE_NETWORK=1` is set
+- Loopback/RFC1918 fetches are blocked by default. Set `OBSCURA_ALLOW_PRIVATE_NETWORK=1` only if you explicitly need access to `localhost` or LAN dev servers
 - The MCP server exposes a privileged browser session; only the DSH agent can drive it
 - License: Apache 2.0 (Obscura, upstream)

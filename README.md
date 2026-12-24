@@ -56,7 +56,7 @@ After enabling, these MCP tools become available to the DSH agent:
 | Feature | Setting |
 |---------|---------|
 | Stealth mode | `--stealth` flag |
-| Private network access | `OBSCURA_ALLOW_PRIVATE_NETWORK=1` |
+| Private network access (opt-in) | `OBSCURA_ALLOW_PRIVATE_NETWORK=1`; disabled by default |
 | Web search | `OBSCURA_WEB_SEARCH=keenable` |
 
 ## Caveats (read before using)

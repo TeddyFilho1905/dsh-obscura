@@ -9,6 +9,5 @@
           - mcp
           - --stealth
         env:
-          OBSCURA_ALLOW_PRIVATE_NETWORK: '1'
           OBSCURA_WEB_SEARCH: keenable
         failOnStartupError: true

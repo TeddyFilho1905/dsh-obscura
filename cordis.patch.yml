@@ -1,7 +1,9 @@
-# Obscura binary path
-# Set OBSCURA_BIN_PATH to your obscura.exe location before installing:
-#   Windows: $env:OBSCURA_BIN_PATH='C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe'
-#   Linux/macOS: export OBSCURA_BIN_PATH=/path/to/obscura
+# IMPORTANT: Edit the command path below to match your Obscura installation
+# Download from: https://github.com/h4ckf0r0day/obscura/releases
+# Common Windows locations:
+#   C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
+#   C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
+#   %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
 
 - insert:
     - id: obscura
@@ -9,10 +11,9 @@
       config:
         serverName: obscura
         transport: stdio
-        command: '${OBSCURA_BIN_PATH}'
+        command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
         args:
           - mcp
           - --stealth
         env: {}
         failOnStartupError: false
-

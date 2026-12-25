@@ -1,4 +1,4 @@
-# @deepseek-ai/dsh-obscura
+# @teddy_filho1905/dsh-obscura
 
 **Community (non-official) DSH plugin** — Obscura stealth browser integration for DeepSeek Harness.
 
@@ -17,10 +17,22 @@ Before installing this plugin, you must install Obscura separately:
 1. Download `obscura-x86_64-windows.zip` from:
    https://github.com/h4ckf0r0day/obscura/releases
 
-2. Extract it to:
-   `C:\\Program Files\\0_my_progs\\OBSCURA\\obscura-x86_64-windows\\obscura.exe`
+2. Extract it to a location of your choice. Common locations:
+   - C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
+   - C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
+   - %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
 
 3. Make sure `obscura.exe` runs on its own before installing the plugin.
+
+## Configure the plugin path
+
+The `cordis.patch.yml` file contains the path to your Obscura binary. You must edit it to match where you extracted Obscura:
+
+```yaml
+command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
+```
+
+Replace `C:\Path\To\Your\` with the actual folder where you extracted Obscura on your machine.
 
 ## Install in DSH
 
@@ -32,10 +44,12 @@ In DSH's plugin manager, add this Git URL:
 https://github.com/TeddyFilho1905/dsh-obscura
 ```
 
-### Option B: Install from npm (if published)
+Then enable the `obscura` entry in your DSH profile.
+
+### Option B: Install from npm
 
 ```
-npm install @deepseek-ai/dsh-obscura
+npm install @teddy_filho1905/dsh-obscura
 ```
 
 Then enable the `obscura` entry in your DSH profile.
@@ -58,6 +72,12 @@ After enabling, these MCP tools become available to the DSH agent:
 | Stealth mode | `--stealth` flag |
 | Private network access | `OBSCURA_ALLOW_PRIVATE_NETWORK=1` |
 | Web search | `OBSCURA_WEB_SEARCH=keenable` |
+
+## Best practices
+
+- **Don't hardcode paths** — always update `cordis.patch.yml` to match your Obscura installation location
+- **Keep Obscura updated** — check the releases page for new versions
+- **Test manually first** — run `obscura.exe` directly to confirm it works before connecting through DSH
 
 ## Caveats (read before using)
 

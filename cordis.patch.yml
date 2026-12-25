@@ -1,10 +1,16 @@
+# IMPORTANT: Edit the command path below to match where you installed Obscura
+# Common locations:
+#   C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
+#   C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
+#   %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
+
 - insert:
     - id: obscura
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: obscura
         transport: stdio
-        command: 'C:\Program Files\0_my_progs\OBSCURA\obscura-x86_64-windows\obscura.exe'
+        command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
         args:
           - mcp
           - --stealth

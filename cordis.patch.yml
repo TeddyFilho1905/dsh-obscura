@@ -5,6 +5,10 @@
 #   C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
 #   %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
 
+# Optional environment variables (uncomment to enable):
+#   OBSCURA_ALLOW_PRIVATE_NETWORK=1   # Allow Obscura to reach localhost/LAN
+#   OBSCURA_WEB_SEARCH=keenable       # Enable web search via Keenable API
+
 - insert:
     - id: obscura
       name: '@deepseek-ai/dsh-mcp-client'

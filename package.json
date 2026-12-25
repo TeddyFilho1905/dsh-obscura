@@ -8,11 +8,16 @@
     "docs",
     "README.md",
     "scripts/",
-    ".github/"
+    ".github/",
+    "locale/",
+    "icon.svg"
   ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.3.0-rc.5"
     }
   },
   "repository": {

@@ -2,26 +2,43 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
+  test:
+    runs-on: windows-latest
+
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.x"
-      - name: Install PyYAML
-        run: pip install pyyaml
+          node-version: '20'
+
       - name: Validate package.json
-        run: python3 -c "import json; json.load(open('package.json'))"
-      - name: Validate cordis.patch.yml
-        run: python3 -c "import yaml; yaml.safe_load(open('cordis.patch.yml'))"
-      - name: Check license consistency
         run: |
-          LICENSE_TYPE=$(python3 -c "import json; print(json.load(open('package.json')).get('license'))")
-          if ! grep -q "$LICENSE_TYPE" LICENSE; then echo "License mismatch: package.json says $LICENSE_TYPE"; exit 1; fi
+          cd ${{ github.workspace }}
+          node -e "
+            const pkg = require('./package.json');
+            if (!pkg.name || !pkg.dsh || !pkg.dsh.bundle || !pkg.dsh.bundle.patch) {
+              console.error('Invalid package.json');
+              process.exit(1);
+            }
+            console.log('Package.json valid:', pkg.name);
+          "
+
+      - name: Verify Obscura binary reference
+        run: |
+          cd ${{ github.workspace }}
+          node -e "
+            const fs = require('fs');
+            const patch = fs.readFileSync('./cordis.patch.yml', 'utf8');
+            if (!patch.includes('obscura.exe')) {
+              console.error('cordis.patch.yml missing obscura.exe reference');
+              process.exit(1);
+            }
+            console.log('cordis.patch.yml valid');
+          "

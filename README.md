@@ -18,23 +18,28 @@ Before installing this plugin, you must install Obscura separately:
    https://github.com/h4ckf0r0day/obscura/releases
 
 2. Extract it to a location of your choice. Common locations:
-   - C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
-   - C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
-   - %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
+   - C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe
+   - C:\\Tools\\obscura\\obscura-x86_64-windows\\obscura.exe
+   - %LOCALAPPDATA%\\Programs\\OBSCURA\\obscura-x86_64-windows\\obscura.exe
 
 3. Make sure `obscura.exe` runs on its own before installing the plugin.
 
 ## Install in DSH
 
-### Option A: Install from GitHub
+### Option A: Install from GitHub (recommended)
 
-In DSH's plugin manager, add this Git URL:
-
-```
-https://github.com/TeddyFilho1905/dsh-obscura
-```
-
-Then enable the `obscura` entry in your DSH profile.
+1. Open DSH's plugin manager in the Web GUI or desktop app
+2. Click **"Add plugin"**
+3. Enter this Git URL:
+   ```
+   https://github.com/TeddyFilho1905/dsh-obscura
+   ```
+4. Click **Install**
+5. **Edit `cordis.patch.yml`** — change the `command` path to match where you extracted Obscura:
+   ```yaml
+   command: 'C:\\Path\\To\\Your\\obscura-x86_64-windows\\obscura.exe'
+   ```
+6. Enable the `obscura` entry in your DSH profile
 
 ### Option B: Install from npm
 
@@ -42,23 +47,21 @@ Then enable the `obscura` entry in your DSH profile.
 npm install @teddy-filho1905/dsh-obscura
 ```
 
-Then enable the `obscura` entry in your DSH profile.
+Then enable the `obscura` entry in your DSH profile and edit `cordis.patch.yml` with your Obscura path.
 
 ## Smoke test (Windows)
 
-With the DSH CLI and Obscura installed, run from the repository root:
+Run the smoke test script to verify the plugin is properly configured:
 
 ```powershell
+# Set the path to your Obscura binary
+$env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe'
+
+# Run from the repository root
 powershell -NoProfile -File .\scripts\smoke-test.ps1
 ```
 
-The script uses a temporary DSH home, checks the composed plugin configuration, and performs an MCP `initialize`/`tools/list` handshake with Obscura. It does not access external sites or enable private-network access.
-
-If Obscura is installed elsewhere:
-
-```powershell
-powershell -NoProfile -File .\scripts\smoke-test.ps1 -ObscuraPath "C:\path\to\obscura.exe"
-```
+**Note:** The smoke test requires the DSH CLI (`dsh` command). If you're using the desktop Electron app, the profile is managed by the app and the CLI may not work with it. In that case, test directly in DSH using the MCP tools listed below.
 
 ## What you get
 
@@ -84,7 +87,6 @@ After enabling, these MCP tools become available to the DSH agent:
 - **Don't hardcode paths** — always update `cordis.patch.yml` to match your Obscura installation location
 - **Keep Obscura updated** — check the releases page for new versions
 - **Test manually first** — run `obscura.exe` directly to confirm it works before connecting through DSH
-
 
 ## Configuration
 
@@ -118,10 +120,11 @@ Web search is **disabled by default**. When `OBSCURA_WEB_SEARCH=keenable` is set
 
 ### Third-Party Binary (Obscura)
 
-This plugin does not bundle the Obscura binary. You download it separately from https://github.com/h4ckf0r0day/obscura/releases. 
+This plugin does not bundle the Obscura binary. You download it separately from https://github.com/h4ckf0r0day/obscura/releases.
 Obscura is licensed separately (Apache 2.0) by its upstream author.
 
 ---
+
 ## Caveats (read before using)
 
 - **Non-fatal startup.** `failOnStartupError` is `false`, so if `obscura.exe` is missing or misconfigured, DSH still starts — the Obscura MCP server simply won't be available. Verify `obscura.exe` runs standalone before installing, and check DSH plugin status if browser tools are missing.
@@ -141,7 +144,10 @@ dsh-obscura/
 ├── CONTRIBUTING.md     # how to contribute
 ├── .gitignore          # git ignore rules
 ├── scripts/            # Windows smoke test
-└── docs/               # Obscura documentation
+├── docs/               # Obscura documentation
+├── locale/en.json      # UI strings for DSH plugin manager
+├── icon.svg            # Plugin icon for DSH UI
+└── .github/            # CI workflow
 ```
 
 ## Contributing

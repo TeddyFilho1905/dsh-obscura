@@ -1,4 +1,4 @@
-# @teddy_filho1905/dsh-obscura
+# @teddy-filho1905/dsh-obscura
 
 **Community (non-official) DSH plugin** — Obscura stealth browser integration for DeepSeek Harness.
 
@@ -39,7 +39,7 @@ Then enable the `obscura` entry in your DSH profile.
 ### Option B: Install from npm
 
 ```
-npm install @teddy_filho1905/dsh-obscura
+npm install @teddy-filho1905/dsh-obscura
 ```
 
 Then enable the `obscura` entry in your DSH profile.

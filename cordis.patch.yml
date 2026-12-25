@@ -1,5 +1,6 @@
-# IMPORTANT: Edit the command path below to match where you installed Obscura
-# Common locations:
+# IMPORTANT: Edit the command path below to match your Obscura installation
+# Download from: https://github.com/h4ckf0r0day/obscura/releases
+# Common Windows locations:
 #   C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
 #   C:\Tools\obscura\obscura-x86_64-windows\obscura.exe
 #   %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
@@ -14,7 +15,5 @@
         args:
           - mcp
           - --stealth
-        env:
-          OBSCURA_ALLOW_PRIVATE_NETWORK: '1'
-          OBSCURA_WEB_SEARCH: keenable
-        failOnStartupError: true
+        env: {}
+        failOnStartupError: false

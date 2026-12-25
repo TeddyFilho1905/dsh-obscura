@@ -24,16 +24,6 @@ Before installing this plugin, you must install Obscura separately:
 
 3. Make sure `obscura.exe` runs on its own before installing the plugin.
 
-## Configure the plugin path
-
-The `cordis.patch.yml` file contains the path to your Obscura binary. You must edit it to match where you extracted Obscura:
-
-```yaml
-command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
-```
-
-Replace `C:\Path\To\Your\` with the actual folder where you extracted Obscura on your machine.
-
 ## Install in DSH
 
 ### Option A: Install from GitHub

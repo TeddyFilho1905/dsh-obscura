@@ -1,4 +1,4 @@
-# Contributing to @deepseek-ai/dsh-obscura
+# Contributing to @teddy-filho1905/dsh-obscura
 
 Thanks for wanting to help! This is a community (non-official) DSH plugin.
 

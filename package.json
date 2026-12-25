@@ -6,7 +6,9 @@
   "files": [
     "cordis.patch.yml",
     "docs",
-    "README.md"
+    "README.md",
+    "scripts/",
+    ".github/"
   ],
   "dsh": {
     "bundle": {

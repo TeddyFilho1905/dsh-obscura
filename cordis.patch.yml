@@ -13,7 +13,6 @@
         args:
           - mcp
           - --stealth
-        env:
-          OBSCURA_WEB_SEARCH: keenable
+        env: {}
         failOnStartupError: false
 

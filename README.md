@@ -1,4 +1,4 @@
-# @teddy-filho1905/dsh-obscura
+# @teddy_filho1905/dsh-obscura
 
 **Community (non-official) DSH plugin** — Obscura stealth browser integration for DeepSeek Harness.
 
@@ -26,42 +26,39 @@ Before installing this plugin, you must install Obscura separately:
 
 ## Install in DSH
 
-### Option A: Install from GitHub (recommended)
+### Option A: Install from GitHub
 
-1. Open DSH's plugin manager in the Web GUI or desktop app
-2. Click **"Add plugin"**
-3. Enter this Git URL:
-   ```
-   https://github.com/TeddyFilho1905/dsh-obscura
-   ```
-4. Click **Install**
-5. **Edit `cordis.patch.yml`** — change the `command` path to match where you extracted Obscura:
-   ```yaml
-   command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
-   ```
-6. Enable the `obscura` entry in your DSH profile
+In DSH's plugin manager, add this Git URL:
+
+```
+https://github.com/TeddyFilho1905/dsh-obscura
+```
+
+Then enable the `obscura` entry in your DSH profile.
 
 ### Option B: Install from npm
 
 ```
-npm install @teddy-filho1905/dsh-obscura
+npm install @teddy_filho1905/dsh-obscura
 ```
 
-Then enable the `obscura` entry in your DSH profile and edit `cordis.patch.yml` with your Obscura path.
+Then enable the `obscura` entry in your DSH profile.
 
 ## Smoke test (Windows)
 
-Run the smoke test script to verify the plugin is properly configured:
+With the DSH CLI and Obscura installed, run from the repository root:
 
 ```powershell
-# Set the path to your Obscura binary
-$env:OBSCURA_BIN_PATH='C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe'
-
-# Run from the repository root
 powershell -NoProfile -File .\scripts\smoke-test.ps1
 ```
 
-**Note:** The smoke test requires the DSH CLI (`dsh` command). If you're using the desktop Electron app, the profile is managed by the app and the CLI may not work with it. In that case, test directly in DSH using the MCP tools listed below.
+The script uses a temporary DSH home, checks the composed plugin configuration, and performs an MCP `initialize`/`tools/list` handshake with Obscura. It does not access external sites or enable private-network access.
+
+If Obscura is installed elsewhere:
+
+```powershell
+powershell -NoProfile -File .\scripts\smoke-test.ps1 -ObscuraPath "C:\path\to\obscura.exe"
+```
 
 ## What you get
 
@@ -88,6 +85,7 @@ After enabling, these MCP tools become available to the DSH agent:
 - **Keep Obscura updated** — check the releases page for new versions
 - **Test manually first** — run `obscura.exe` directly to confirm it works before connecting through DSH
 
+
 ## Configuration
 
 | Setting | Description | Default |
@@ -100,7 +98,7 @@ After enabling, these MCP tools become available to the DSH agent:
 ### Windows setup example
 
 ```powershell
-$env:OBSCURA_BIN_PATH='C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe'
+$env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe'
 ```
 
 Then install the plugin in DSH with the `OBSCURA_BIN_PATH` environment variable set.
@@ -124,7 +122,6 @@ This plugin does not bundle the Obscura binary. You download it separately from 
 Obscura is licensed separately (Apache 2.0) by its upstream author.
 
 ---
-
 ## Caveats (read before using)
 
 - **Non-fatal startup.** `failOnStartupError` is `false`, so if `obscura.exe` is missing or misconfigured, DSH still starts — the Obscura MCP server simply won't be available. Verify `obscura.exe` runs standalone before installing, and check DSH plugin status if browser tools are missing.

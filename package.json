@@ -6,7 +6,9 @@
   "files": [
     "cordis.patch.yml",
     "docs",
-    "README.md"
+    "README.md",
+    "scripts/",
+    ".github/"
   ],
   "dsh": {
     "bundle": {
@@ -25,5 +27,5 @@
     "mcp",
     "browser-automation"
   ],
-  "license": "Apache-2.0"
+  "license": "MIT"
 }

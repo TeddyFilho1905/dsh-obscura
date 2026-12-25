@@ -21,23 +21,34 @@ Once installed, the agent gains MCP tools prefixed `mcp__obscura__` for browser 
 ## Features enabled
 
 - **Stealth mode** (`--stealth`): fingerprint randomization, tracker blocking, anti-detection transport — reduces CAPTCHA/bot triggers
-- **Private network access** (`OBSCURA_ALLOW_PRIVATE_NETWORK=1`): reach `localhost` and LAN dev servers
-- **Web search** (`OBSCURA_WEB_SEARCH=keenable`): agent can search for pages before navigating
+- **Web search** (`OBSCURA_WEB_SEARCH=keenable`, opt-in): agent can search for pages before navigating. Disabled by default — set `OBSCURA_WEB_SEARCH=keenable` in your DSH profile env to enable.
 - **Render**: screenshots, PDF, CSS layout, JavaScript execution
 
 ## Binary
 
-Obscura is a standalone Rust binary (not built by DSH). It must already be present at:
+Obscura is a standalone Rust binary (not built by DSH). Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x86_64-windows.zip` archive) and extract it to a location of your choice.
 
-```
-C:\Program Files\0_my_progs\OBSCURA\obscura-x86_64-windows\obscura.exe
+The archive's default build includes rendering; stealth runtime behavior requires the `-stealth` build variant. `obscura-worker.exe` beside it enables parallel `scrape` (not used by the MCP server).
+
+### Configure the binary path
+
+Set the `OBSCURA_BIN_PATH` environment variable to point to your `obscura.exe` before installing the plugin:
+
+**Windows (PowerShell):**
+```powershell
+$env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe'
 ```
 
-Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x86_64-windows.zip` archive). The archive's default build includes rendering; stealth runtime behavior requires the `-stealth` build variant. `obscura-worker.exe` beside it enables parallel `scrape` (not used by the MCP server).
+**Linux/macOS:**
+```bash
+export OBSCURA_BIN_PATH=/path/to/obscura
+```
+
+The `cordis.patch.yml` manifest references `${OBSCURA_BIN_PATH}` so DSH launches the correct binary.
 
 ## Security notes
 
 - HTTP transport is not used; stdio only, launched per session by DSH's MCP manager
-- Loopback/RFC1918 fetches are blocked by default unless `OBSCURA_ALLOW_PRIVATE_NETWORK=1` is set
+- Loopback/RFC1918 fetches are blocked by default. Set `OBSCURA_ALLOW_PRIVATE_NETWORK=1` only if you explicitly need access to `localhost` or LAN dev servers
 - The MCP server exposes a privileged browser session; only the DSH agent can drive it
 - License: Apache 2.0 (Obscura, upstream)

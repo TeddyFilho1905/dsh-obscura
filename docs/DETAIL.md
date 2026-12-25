@@ -26,13 +26,25 @@ Once installed, the agent gains MCP tools prefixed `mcp__obscura__` for browser 
 
 ## Binary
 
-Obscura is a standalone Rust binary (not built by DSH). It must already be present at:
+Obscura is a standalone Rust binary (not built by DSH). Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x86_64-windows.zip` archive) and extract it to a location of your choice.
 
-```
-C:\Program Files\0_my_progs\OBSCURA\obscura-x86_64-windows\obscura.exe
+The archive's default build includes rendering; stealth runtime behavior requires the `-stealth` build variant. `obscura-worker.exe` beside it enables parallel `scrape` (not used by the MCP server).
+
+### Configure the binary path
+
+Set the `OBSCURA_BIN_PATH` environment variable to point to your `obscura.exe` before installing the plugin:
+
+**Windows (PowerShell):**
+```powershell
+$env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe'
 ```
 
-Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x86_64-windows.zip` archive). The archive's default build includes rendering; stealth runtime behavior requires the `-stealth` build variant. `obscura-worker.exe` beside it enables parallel `scrape` (not used by the MCP server).
+**Linux/macOS:**
+```bash
+export OBSCURA_BIN_PATH=/path/to/obscura
+```
+
+The `cordis.patch.yml` manifest references `${OBSCURA_BIN_PATH}` so DSH launches the correct binary.
 
 ## Security notes
 

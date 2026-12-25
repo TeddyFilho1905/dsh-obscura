@@ -2,7 +2,7 @@
 param(
     [string]$Profile = "headless",
     [string]$DshCommand = "dsh",
-    [string]$ObscuraPath = "C:\Program Files\0_my_progs\OBSCURA\obscura-x86_64-windows\obscura.exe",
+    [string]$ObscuraPath = $env:OBSCURA_BIN_PATH,
     [int]$TimeoutSeconds = 30
 )
 

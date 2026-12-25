@@ -113,6 +113,24 @@ $env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscu
 Then install the plugin in DSH with the `OBSCURA_BIN_PATH` environment variable set.
 
 ---
+
+## Privacy & Third-Party Services
+
+### Web Search (Keenable API)
+
+When `OBSCURA_WEB_SEARCH=keenable` is set, the DSH agent can search for pages before navigating. 
+Search queries are sent to the Keenable search API, a third-party service operated independently of this plugin.
+
+- Search queries may include user input — avoid entering sensitive data (passwords, PII, credentials) in search terms.
+- Keenable logs are governed by their own privacy policy — review it before enabling web search.
+- To disable, unset `OBSCURA_WEB_SEARCH` or remove it from `cordis.patch.yml` env.
+
+### Third-Party Binary (Obscura)
+
+This plugin does not bundle the Obscura binary. You download it separately from https://github.com/h4ckf0r0day/obscura/releases. 
+Obscura is licensed separately (Apache 2.0) by its upstream author.
+
+---
 ## Caveats (read before using)
 
 - **Obscura is a third-party binary.** This plugin does not bundle it. You download it yourself.

@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package.json
+        run: python3 -c "import json; json.load(open('package.json'))"
+      - name: Validate cordis.patch.yml
+        run: python3 -c "import yaml; yaml.safe_load(open('cordis.patch.yml'))"
+      - name: Check license consistency
+        run: |
+          LICENSE_TYPE=$(python3 -c "import json; print(json.load(open('package.json')).get('license'))")
+          if ! grep -q "$LICENSE_TYPE" LICENSE; then echo "License mismatch: package.json says $LICENSE_TYPE"; exit 1; fi

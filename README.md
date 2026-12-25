@@ -95,6 +95,24 @@ After enabling, these MCP tools become available to the DSH agent:
 - **Keep Obscura updated** — check the releases page for new versions
 - **Test manually first** — run `obscura.exe` directly to confirm it works before connecting through DSH
 
+
+## Configuration
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| `OBSCURA_BIN_PATH` | Path to your `obscura.exe` binary | *(required — set before installing)* |
+| `OBSCURA_ALLOW_PRIVATE_NETWORK` | Allow Obscura to reach localhost/LAN | *not set (blocked by default)* |
+| `OBSCURA_WEB_SEARCH` | Web search provider (`keenable`) | `keenable` |
+
+### Windows setup example
+
+```powershell
+$env:OBSCURA_BIN_PATH='C:\\Program Files\\OBSCURA\\obscura-x86_64-windows\\obscura.exe'
+```
+
+Then install the plugin in DSH with the `OBSCURA_BIN_PATH` environment variable set.
+
+---
 ## Caveats (read before using)
 
 - **Obscura is a third-party binary.** This plugin does not bundle it. You download it yourself.

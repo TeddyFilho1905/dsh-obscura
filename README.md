@@ -54,6 +54,22 @@ npm install @teddy_filho1905/dsh-obscura
 
 Then enable the `obscura` entry in your DSH profile.
 
+## Smoke test (Windows)
+
+With the DSH CLI and Obscura installed, run from the repository root:
+
+```powershell
+powershell -NoProfile -File .\scripts\smoke-test.ps1
+```
+
+The script uses a temporary DSH home, checks the composed plugin configuration, and performs an MCP `initialize`/`tools/list` handshake with Obscura. It does not access external sites or enable private-network access.
+
+If Obscura is installed elsewhere:
+
+```powershell
+powershell -NoProfile -File .\scripts\smoke-test.ps1 -ObscuraPath "C:\path\to\obscura.exe"
+```
+
 ## What you get
 
 After enabling, these MCP tools become available to the DSH agent:
@@ -70,7 +86,7 @@ After enabling, these MCP tools become available to the DSH agent:
 | Feature | Setting |
 |---------|---------|
 | Stealth mode | `--stealth` flag |
-| Private network access | `OBSCURA_ALLOW_PRIVATE_NETWORK=1` |
+| Private network access (opt-in) | `OBSCURA_ALLOW_PRIVATE_NETWORK=1`; disabled by default |
 | Web search | `OBSCURA_WEB_SEARCH=keenable` |
 
 ## Best practices
@@ -96,6 +112,7 @@ dsh-obscura/
 ├── LICENSE             # MIT license
 ├── CONTRIBUTING.md     # how to contribute
 ├── .gitignore          # git ignore rules
+├── scripts/            # Windows smoke test
 └── docs/               # Obscura documentation
 ```
 

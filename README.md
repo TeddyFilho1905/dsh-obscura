@@ -77,7 +77,7 @@ After enabling, these MCP tools become available to the DSH agent:
 |---------|---------|
 | Stealth mode | `--stealth` flag |
 | Private network access (opt-in) | `OBSCURA_ALLOW_PRIVATE_NETWORK=1`; disabled by default |
-| Web search | `OBSCURA_WEB_SEARCH=keenable` |
+| Web search | `OBSCURA_WEB_SEARCH=keenable` (opt-in — disabled by default) |
 
 ## Best practices
 
@@ -92,7 +92,8 @@ After enabling, these MCP tools become available to the DSH agent:
 |---------|-------------|---------|
 | `OBSCURA_BIN_PATH` | Path to your `obscura.exe` binary | *(required — set before installing)* |
 | `OBSCURA_ALLOW_PRIVATE_NETWORK` | Allow Obscura to reach localhost/LAN | *not set (blocked by default)* |
-| `OBSCURA_WEB_SEARCH` | Web search provider (`keenable`) | `keenable` |
+| `OBSCURA_WEB_SEARCH` | Web search provider (`keenable`) | *not set (disabled by default — opt-in)* |
+| `failOnStartupError` | Fail DSH startup if `obscura.exe` cannot launch | `false` — Obscura failure is **non-fatal**; DSH starts but the MCP server is unavailable |
 
 ### Windows setup example
 
@@ -108,9 +109,9 @@ Then install the plugin in DSH with the `OBSCURA_BIN_PATH` environment variable 
 
 ### Web Search (Keenable API)
 
-When `OBSCURA_WEB_SEARCH=keenable` is set, the DSH agent can search for pages before navigating. 
-Search queries are sent to the Keenable search API, a third-party service operated independently of this plugin.
+Web search is **disabled by default**. When `OBSCURA_WEB_SEARCH=keenable` is set, the DSH agent can search for pages before navigating. Search queries are sent to the Keenable search API, a third-party service operated independently of this plugin.
 
+- To enable, set `OBSCURA_WEB_SEARCH: keenable` in `cordis.patch.yml` env (or your DSH profile env).
 - Search queries may include user input — avoid entering sensitive data (passwords, PII, credentials) in search terms.
 - Keenable logs are governed by their own privacy policy — review it before enabling web search.
 - To disable, unset `OBSCURA_WEB_SEARCH` or remove it from `cordis.patch.yml` env.
@@ -123,6 +124,7 @@ Obscura is licensed separately (Apache 2.0) by its upstream author.
 ---
 ## Caveats (read before using)
 
+- **Non-fatal startup.** `failOnStartupError` is `false`, so if `obscura.exe` is missing or misconfigured, DSH still starts — the Obscura MCP server simply won't be available. Verify `obscura.exe` runs standalone before installing, and check DSH plugin status if browser tools are missing.
 - **Obscura is a third-party binary.** This plugin does not bundle it. You download it yourself.
 - **Stealth mode reduces CAPTCHAs but doesn't eliminate them.** Some sites (like Google search) may still block automated traffic.
 - **Non-official.** This is a community plugin, not maintained by the DSH core team.

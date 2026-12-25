@@ -21,7 +21,7 @@ Once installed, the agent gains MCP tools prefixed `mcp__obscura__` for browser 
 ## Features enabled
 
 - **Stealth mode** (`--stealth`): fingerprint randomization, tracker blocking, anti-detection transport — reduces CAPTCHA/bot triggers
-- **Web search** (`OBSCURA_WEB_SEARCH=keenable`): agent can search for pages before navigating
+- **Web search** (`OBSCURA_WEB_SEARCH=keenable`, opt-in): agent can search for pages before navigating. Disabled by default — set `OBSCURA_WEB_SEARCH=keenable` in your DSH profile env to enable.
 - **Render**: screenshots, PDF, CSS layout, JavaScript execution
 
 ## Binary

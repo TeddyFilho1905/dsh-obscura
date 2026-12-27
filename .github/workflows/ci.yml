@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate cordis.patch.yml is valid YAML
+        run: |
+          python -c "import yaml, sys; yaml.safe_load(open('cordis.patch.yml')); print('cordis.patch.yml: OK')"
+        shell: bash
+
+      - name: Check obscura server entry present
+        run: |
+          grep -q "serverName: obscura" cordis.patch.yml && echo "obscura server entry: OK"
+
+      - name: Check command path is not the placeholder
+        run: |
+          if grep -q 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe' cordis.patch.yml; then
+            echo "ERROR: cordis.patch.yml still contains the placeholder Obscura command path."
+            exit 1
+          fi
+          echo "command path check: OK"

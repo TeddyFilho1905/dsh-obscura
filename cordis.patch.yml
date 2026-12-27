@@ -1,0 +1,27 @@
+# IMPORTANT: Edit the command path below to match your Obscura installation
+# Download from: https://github.com/h4ckf0r0day/obscura/releases
+# Common Windows locations:
+#   C:\Program Files\OBSCURA\obscura-x86_64-windows\obscura.exe
+#   C:\Program Files\obscura\obscura-x86_64-windows\obscura.exe
+#   %LOCALAPPDATA%\Programs\OBSCURA\obscura-x86_64-windows\obscura.exe
+#
+# NOTE: You MUST run scripts/setup.ps1 after installing this plugin to wire
+#       the correct Obscura binary path into your profile's cordis.patch.yml.
+#       Simply installing the plugin is NOT enough.
+#
+# Optional environment variables (uncomment to enable):
+#   OBSCURA_ALLOW_PRIVATE_NETWORK=1   # Allow Obscura to reach localhost/LAN
+#   OBSCURA_WEB_SEARCH=keenable       # Enable web search via Keenable API
+
+- insert:
+    - id: obscura
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: obscura
+        transport: stdio
+        command: 'C:\Path\To\Your\obscura-x86_64-windows\obscura.exe'
+        args:
+          - mcp
+          - --stealth
+        env: {}
+        failOnStartupError: false

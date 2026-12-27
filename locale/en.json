@@ -1,0 +1,8 @@
+{
+  "plugin.name": "Obscura stealth browser",
+  "plugin.description": "Stealth headless browser integration for DeepSeek Harness — headless anti-detection browsing via MCP.",
+  "plugin.install.requirements": "Obscura binary (separate download from https://github.com/h4ckf0r0day/obscura/releases)",
+  "plugin.config.binaryPath": "Path to Obscura binary",
+  "plugin.config.privateNetwork": "Allow private network access (localhost/LAN)",
+  "plugin.config.webSearch": "Web search provider (keenable)"
+}

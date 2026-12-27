@@ -1,0 +1,36 @@
+{
+  "name": "@teddy-filho1905/dsh-obscura",
+  "version": "1.0.0",
+  "description": "Obscura stealth browser plugin for DeepSeek Harness — headless anti-detection browsing via MCP.",
+  "type": "module",
+  "files": [
+    "cordis.patch.yml",
+    "docs",
+    "README.md",
+    "scripts/",
+    ".github/",
+    "locale/",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.3.0-rc.5"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TeddyFilho1905/dsh-obscura"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "obscura",
+    "stealth-browser",
+    "mcp",
+    "browser-automation"
+  ],
+  "license": "MIT"
+}

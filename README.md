@@ -63,7 +63,7 @@ The archive's default build includes rendering; stealth runtime behavior require
 Open DSH's plugin manager and paste:
 
 ```
-https://github.com/TeddyFilho1905/dsh-obscura
+https://github.com/TeddyFilho1905/dsh-obscura-scratch
 ```
 
 > **Note:** The `desktop` profile is managed exclusively by the DSH GUI (Electron application).

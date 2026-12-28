@@ -97,6 +97,23 @@ Or, from the DSH command line:
 cd .\node_modules\_teddy-filho1905\dsh-obscura\
 ```
 
+### Option 3: Auto-Detect and Change (Recommended)
+
+If you don't know your `DSH_HOME` path, run this script automatically:
+
+```powershell
+.\scripts\find-plugin-folder.ps1
+```
+
+This script will:
+- Detect your DSH_HOME environment variable
+- Try common default locations
+- Automatically change to the plugin folder if found
+- Show you the manual path if automatic detection fails
+
+After running this script, you'll be in the plugin folder ready to run setup.
+```
+
 ### Step 3: Run setup (optional — configures Obscura)
 
 To download and configure Obscura binary automatically:

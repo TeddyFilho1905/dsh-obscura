@@ -37,12 +37,13 @@ function Install-Obscura {
     New-Item -ItemType Directory -Path $stage -Force | Out-Null
     try {
         $headers = @{ "User-Agent" = "dsh-obscura-setup"; "Accept" = "application/vnd.github+json" }
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$upstream/releases/latest" -Headers $headers
         $asset = $release.assets | Where-Object { $_.name -eq $assetName } | Select-Object -First 1
         if (-not $asset) { throw "Latest upstream release has no $assetName asset." }
         $zip = Join-Path $stage $assetName
         Write-Host "Downloading Obscura $($release.tag_name) from upstream..." -ForegroundColor Cyan
-        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -Headers @{ "User-Agent" = "dsh-obscura-setup" }
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -Headers @{ "User-Agent" = "dsh-obscura-setup" } -UseBasicParsing
         if (-not (Test-Path -LiteralPath $zip -PathType Leaf) -or (Get-Item -LiteralPath $zip).Length -lt 1MB) { throw "Downloaded archive is missing or unexpectedly small." }
         $extract = Join-Path $stage "extracted"
         Expand-Archive -LiteralPath $zip -DestinationPath $extract -Force

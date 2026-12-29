@@ -67,7 +67,7 @@ function Set-ObscuraCommand([string]$config, [string]$exe) {
     $start = $found[0]
     $indent = ([regex]::Match($lines[$start], '^\s*')).Value.Length
     $end = $lines.Count
-    for ($i = $start + 1; $i -lt $lines.Count; $i++) { if ($lines[$i] -match '^(?<space> *)-\s+(?:id|insert):' -and $Matches.space.Length -eq $indent) { $end = $i; break } }
+    for ($i = $start + 1; $i -lt $lines.Count; $i++) { if ($lines[$i] -match '^(?<space> *)-\s+(?:id|insert):' -and $Matches.space.Length -le $indent) { $end = $i; break } }
     $block = @($lines[$start..($end - 1)])
     $configIndex = -1
     $commandIndex = -1
@@ -75,7 +75,13 @@ function Set-ObscuraCommand([string]$config, [string]$exe) {
     if ($configIndex -lt 0) { throw "Obscura entry has no config: section. No changes made." }
     $yaml = "'" + $exe.Replace("'", "''") + "'"
     if ($commandIndex -ge 0) { $pad = ([regex]::Match($block[$commandIndex], '^\s*')).Value; $block[$commandIndex] = $pad + "command: " + $yaml }
-    else { $pad = ([regex]::Match($block[$configIndex], '^\s*')).Value; $block = @($block[0..$configIndex]) + @($pad + "  command: " + $yaml) + @($block[($configIndex + 1)..($block.Count - 1)]) }
+    else {
+        $pad = ([regex]::Match($block[$configIndex], '^\s*')).Value
+        $before = @($block[0..$configIndex])
+        $after = @()
+        if (($configIndex + 1) -lt $block.Count) { $after = @($block[($configIndex + 1)..($block.Count - 1)]) }
+        $block = $before + @($pad + "  command: " + $yaml) + $after
+    }
     $newLines = @()
     if ($start -gt 0) { $newLines += @($lines[0..($start - 1)]) }
     $newLines += $block

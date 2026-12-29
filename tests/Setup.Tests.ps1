@@ -50,7 +50,7 @@ Describe "dsh-obscura automatic setup" {
     It "updates only the Obscura command and creates a backup" {
         & $script:setup
         $content = Get-Content -LiteralPath $script:config -Raw
-        $content | Should -Match ([regex]::Escape("command: '" + $script:exe.Replace("\","/") + "'"))
+        $content | Should -Match ([regex]::Escape("command: '" + $script:exe + "'"))
         $content | Should -Match "keep-this-command"
         $backups = @(Get-ChildItem -LiteralPath $script:profile -Filter "cordis.patch.yml.bak.*")
         $backups.Count | Should -Be 1

@@ -8,4 +8,3 @@ if ($Profile) { $params.Profile = $Profile }
 if ($ObscuraPath) { $params.ObscuraPath = $ObscuraPath }
 if ($SkipDownload) { $params.SkipDownload = $true }
 & $setup @params
-exit $LASTEXITCODE

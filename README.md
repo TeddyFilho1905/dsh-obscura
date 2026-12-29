@@ -1,161 +1,110 @@
 # @teddy-filho1905/dsh-obscura
 
-**Community (non-official) DSH plugin** — Obscura stealth browser integration for DeepSeek Harness. Once installed, the DSH agent can browse the web through Obscura with anti-detection features enabled.
+**Community (non-official) DSH plugin** — Obscura stealth browser integration for DeepSeek Harness.
 
-<p align="center">
-  <img src="icon.svg" width="128" alt="dsh-obscura logo">
-</p>
+<p align="center"><img src="icon.svg" width="128" alt="dsh-obscura logo"></p>
+<p align="center"><b>Stealth browser automation via MCP</b></p>
 
-<p align="center">
-  <b>Stealth browser automation via MCP</b>
-</p>
+## Installation (Windows)
 
-<p align="center">
-  <a href="https://github.com/TeddyFilho1905/dsh-obscura/releases"><b>Release assets</b></a>
-  &nbsp;·&nbsp; <a href="#quick-test">Quick Test</a>
-  &nbsp;·&nbsp; <a href="#what-you-get">What You Get</a>
-  &nbsp;·&nbsp; <a href="#configuration">Configuration</a>
-  &nbsp;·&nbsp; <a href="#caveats">Caveats</a>
-</p>
+Install the plugin, run one PowerShell command, and let setup detect or install Obscura and configure DSH.
 
-## Quick Test
+### 1. Install the plugin
 
-```powershell
-mcp__obscura__browser_navigate({ url: 'https://example.com' })
-```
+In the DSH desktop application's plugin manager, install this repository:
 
-## What You Get
-
-After enabling, these MCP tools become available:
-
-- `mcp__obscura__browser_navigate` — open a URL (`waitUntil`: `load`, `domcontentloaded`, `networkidle0`)
-- `mcp__obscura__browser_snapshot` — page URL, title, readable text, and actionable element references
-- `mcp__obscura__browser_screenshot` — viewport as PNG (render build)
-- `mcp__obscura__browser_pdf` — page as embedded PDF (render build)
-- `mcp__obscura__browser_click`, `mcp__obscura__browser_fill`, `mcp__obscura__browser_type`, `mcp__obscura__browser_press_key`, `mcp__obscura__browser_select_option` — form and UI interaction
-- `mcp__obscura__browser_evaluate` — run JavaScript in the page
-- `mcp__obscura__browser_wait_for` / `mcp__obscura__browser_wait_for_text` / `mcp__obscura__browser_wait_for_function` — wait for DOM or JS conditions
-- `mcp__obscura__browser_network_requests`, `mcp__obscura__browser_console_messages` — diagnostics
-- `mcp__obscura__browser_get_cookies`, `mcp__obscura__browser_set_cookie`, `mcp__obscura__browser_clear_cookies`, `mcp__obscura__browser_storage_state` — session state
-- `mcp__obscura__browser_tab_new`, `mcp__obscura__browser_tab_list`, `mcp__obscura__browser_tab_switch`, `mcp__obscura__browser_tab_close` — multi-tab
-- `mcp__obscura__web_search` (optional) — find pages via Keenable search API
-
-## Features enabled
-
-- **Stealth mode** (`--stealth`): fingerprint randomization, tracker blocking, anti-detection transport — reduces CAPTCHA/bot triggers
-- **Web search** (`OBSCURA_WEB_SEARCH=keenable`, opt-in): agent can search for pages before navigating. Disabled by default — set `OBSCURA_WEB_SEARCH=keenable` in your DSH profile env to enable.
-- **Render**: screenshots, PDF, CSS layout, JavaScript execution
-
-## Binary
-
-Obscura is a standalone Rust binary (not built by DSH). Download it from https://github.com/h4ckf0r0day/obscura/releases (the `obscura-x86_64-windows.zip` archive) and extract it to a location of your choice.
-
-The archive's default build includes rendering; stealth runtime behavior requires the `-stealth` build variant. `obscura-worker.exe` beside it enables parallel `scrape` (not used by the MCP server).
-
-## Installation
-
-### Prerequisites (in order)
-
-1. **DSH** `>=0.3.0-rc.5`
-
-### Step 1: Install the Plugin
-
-Open DSH's plugin manager and paste:
-
-```
+~~~text
 https://github.com/TeddyFilho1905/dsh-obscura
-```
+~~~
 
-> **Note:** The `desktop` profile is managed exclusively by the DSH GUI (Electron application).
-> The `--profile desktop` flag does not work from the CLI — install through the plugin manager UI instead.
+The desktop profile is managed by the DSH GUI. Use its plugin manager rather than attempting CLI installation into that profile.
 
-Or from the DSH CLI (if your profile supports CLI installation):
+### 2. Run automatic setup
 
-```powershell
-dsh plugin add https://github.com/TeddyFilho1905/dsh-obscura --profile <your-profile>
-```
+Open PowerShell from any directory and paste this **single-line command**:
 
-Or via npm package name:
+~~~powershell
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }; $profiles = Join-Path $dshHome 'profiles'; $setup = Get-ChildItem -LiteralPath $profiles -Filter 'setup.ps1' -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\node_modules\\@teddy-filho1905\\dsh-obscura\\scripts\\setup.ps1$' } | Select-Object -First 1 -ExpandProperty FullName; if (-not $setup) { throw 'dsh-obscura was not found. Install it through the DSH plugin manager first.' }; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup
+~~~
 
-```powershell
-dsh plugin add @teddy-filho1905/dsh-obscura --profile <your-profile>
-```
+Setup automatically:
+- Locates the installed plugin and DSH profile.
+- Reuses an existing Obscura executable when found.
+- Otherwise downloads the latest Windows x64 archive from [upstream Obscura releases](https://github.com/h4ckf0r0day/obscura/releases).
+- Extracts Obscura and companion runtime files to the standard LocalAppData Programs directory.
+- Updates only the Obscura entry in the selected profile.
+- Creates a timestamped backup before changing the profile and verifies the result.
 
-> **Do NOT use `npm install` directly** — DSH plugins are installed through DSH's plugin manager, not npm directly.
+No manual directory navigation, YAML editing, environment-variable setup, or executable-path argument is required in the normal flow.
 
-### Step 2: Change to plugin folder
+### Optional overrides
 
-After installing, change to the plugin folder in your DSH profile:
+Use these only when automatic profile selection is ambiguous or Obscura is installed somewhere non-standard:
 
-```powershell
-cd $env:DSH_HOME\profiles\desktop\node_modules\_teddy-filho1905\dsh-obscura\
-```
+~~~powershell
+& 'C:\path\to\dsh-obscura\scripts\setup.ps1' -Profile desktop
+& 'C:\path\to\dsh-obscura\scripts\setup.ps1' -ObscuraPath 'D:\Apps\Obscura\obscura.exe'
+~~~
 
-Or, from the DSH command line:
+Use the SkipDownload switch to detect and configure an existing executable without downloading one.
 
-```powershell
-cd .\node_modules\_teddy-filho1905\dsh-obscura\
-```
+## Verify
 
-### Option 3: Auto-Detect and Change (Recommended)
+Restart DSH after setup, then call:
 
-If you don't know your `DSH_HOME` path, run this script automatically:
+~~~javascript
+mcp__obscura__browser_navigate({ url: 'https://example.com' })
+~~~
 
-```powershell
-.\scripts\find-plugin-folder.ps1
-```
+## Available tools
 
-This script will:
-- Detect your DSH_HOME environment variable
-- Try common default locations
-- Automatically change to the plugin folder if found
-- Show you the manual path if automatic detection fails
-
-After running this script, you'll be in the plugin folder ready to run setup.
-```
-
-### Step 3: Run setup (optional — configures Obscura)
-
-To download and configure Obscura binary automatically:
-
-```powershell
-.\scripts\setup.ps1 -Profile desktop -AutoDownload
-```
-
-Or specify your Obscura path manually:
-
-```powershell
-.\scripts\setup.ps1 -Profile desktop -ObscuraPath 'C:\Your\Path\to\obscura.exe'
-```
+- browser_navigate — open a URL
+- browser_snapshot — page URL, title, readable text, and actionable element references
+- browser_screenshot — viewport as PNG
+- browser_pdf — page as embedded PDF
+- browser_click, browser_fill, browser_type, browser_press_key, browser_select_option — form interaction
+- browser_evaluate — run JavaScript in the page
+- browser_wait_for, browser_wait_for_text, browser_wait_for_function — wait for page conditions
+- browser_network_requests, browser_console_messages — diagnostics
+- browser_get_cookies, browser_set_cookie, browser_clear_cookies, browser_storage_state — browser storage
+- browser_tab_new, browser_tab_list, browser_tab_switch, browser_tab_close — tabs
+- web_search (optional) — Keenable web search
 
 ## Configuration
 
 | Setting | Description | Default |
-|---------|-------------|---------|
-| `OBSCURA_BIN_PATH` | Path to your `obscura.exe` binary | Required |
-| `OBSCURA_ALLOW_PRIVATE_NETWORK` | Allow localhost/LAN access | Not set (blocked) |
-| `OBSCURA_WEB_SEARCH` | Web search provider | Not set (disabled) |
-| `failOnStartupError` | Fail DSH if Obscura missing | `false` (non-fatal) |
+|---|---|---|
+| OBSCURA_BIN_PATH | Optional explicit executable path | Auto-detected |
+| OBSCURA_ALLOW_PRIVATE_NETWORK | Allow localhost/LAN access | Not set (blocked) |
+| OBSCURA_WEB_SEARCH | Web search provider | Not set (disabled) |
+| failOnStartupError | Fail DSH startup if Obscura is missing | false |
 
-## Caveats
+## Troubleshooting
 
-- **Obscura is a third-party binary** — download from https://github.com/h4ckf0r0day/obscura/releases
-- **Stealth mode reduces CAPTCHAs** but doesn't eliminate them
-- **Non-official** — community plugin, not maintained by DSH core team
-- **Windows only**
+- **Plugin not found:** install this repository through the DSH plugin manager, then rerun the setup command.
+- **No profile found:** launch DSH at least once and confirm the DSH profiles directory exists. For a custom location, set DSH_HOME in the PowerShell session.
+- **Multiple profiles:** rerun the setup script with the Profile parameter.
+- **Download failed:** check access to GitHub Releases and rerun. Setup is safe to retry.
+- **Duplicate Obscura entries:** setup stops without editing the file. Resolve duplicates in DSH, then retry.
+- **Restore configuration:** restore the timestamped backup beside cordis.patch.yml.
+
+## Features and caveats
+
+- **Stealth mode** enables fingerprint randomization, tracker blocking, and anti-detection transport. It may reduce CAPTCHA triggers but cannot eliminate them.
+- **Rendering** supports screenshots, PDF, CSS layout, and JavaScript execution.
+- **Web search** is optional and disabled by default.
+- **Third-party binary:** Obscura is maintained separately by [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura).
+- Automated setup described here is Windows-only.
+- This is a community plugin, not an official DSH component.
 
 ## License
 
-MIT. Obscura binary licensed separately by its upstream author.
+MIT. The Obscura binary is licensed separately by its upstream author.
 
 ## Contributing
 
-1. Fork this repo
-2. Make your changes
-3. Open a pull request against `main`
+1. Fork this repository.
+2. Make changes on a feature branch.
+3. Open a pull request against master.
 
-All changes to `main` must come through a merged pull request. Do not push directly to `main`, and do not merge PR branches locally outside of GitHub's merge workflow.
-
-## Still stuck?
-
-Open an issue at: https://github.com/TeddyFilho1905/dsh-obscura/issues
+Changes to master should go through a merged pull request.

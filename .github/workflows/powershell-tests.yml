@@ -1,0 +1,19 @@
+name: PowerShell setup tests
+
+on:
+  push:
+    branches: [master, "feat/**"]
+  pull_request:
+    branches: [master]
+
+jobs:
+  windows-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pester
+        shell: pwsh
+        run: Install-Module Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser -SkipPublisherCheck
+      - name: Run setup regression tests
+        shell: pwsh
+        run: Invoke-Pester -Path tests/Setup.Tests.ps1 -CI

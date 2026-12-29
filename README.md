@@ -24,7 +24,7 @@ The desktop profile is managed by the DSH GUI. Use its plugin manager rather tha
 Open PowerShell from any directory and paste this **single-line command**:
 
 ~~~powershell
-$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }; $profiles = Join-Path $dshHome 'profiles'; $setup = Get-ChildItem -LiteralPath $profiles -Filter 'setup.ps1' -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\node_modules\\@teddy-filho1905\\dsh-obscura\\scripts\\setup.ps1$' } | Select-Object -First 1 -ExpandProperty FullName; if (-not $setup) { throw 'dsh-obscura was not found. Install it through the DSH plugin manager first.' }; & $setup
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }; $profiles = Join-Path $dshHome 'profiles'; $setup = Get-ChildItem -LiteralPath $profiles -Filter 'setup.ps1' -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\node_modules\\@teddy-filho1905\\dsh-obscura\\scripts\\setup.ps1$' } | Select-Object -First 1 -ExpandProperty FullName; if (-not $setup) { throw 'dsh-obscura was not found. Install it through the DSH plugin manager first.' }; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup
 ~~~
 
 Setup automatically:

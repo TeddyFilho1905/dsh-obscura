@@ -5,8 +5,8 @@ $upstream = "h4ckf0r0day/obscura"
 $assetName = "obscura-x86_64-windows.zip"
 $pluginRoot = Split-Path -Parent $PSScriptRoot
 function Get-DshHome { if ($env:DSH_HOME) { return [IO.Path]::GetFullPath($env:DSH_HOME) }; if ($env:USERPROFILE) { return Join-Path $env:USERPROFILE ".dsh" }; throw "Cannot determine DSH home. Set DSH_HOME and retry." }
-function Resolve-Profile([string]$home, [string]$requested) {
-    $root = Join-Path $home "profiles"
+function Resolve-Profile([string]$dshRoot, [string]$requested) {
+    $root = Join-Path $dshRoot "profiles"
     if (-not (Test-Path -LiteralPath $root -PathType Container)) { throw "DSH profiles not found at $root. Install the plugin first." }
     if ($requested) { $p = Join-Path $root $requested; if (Test-Path -LiteralPath (Join-Path $p "cordis.patch.yml") -PathType Leaf) { return $p }; throw "Profile '$requested' was not found or has no cordis.patch.yml." }
     $profiles = @(Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue)
@@ -100,7 +100,7 @@ function Set-ObscuraCommand([string]$config, [string]$exe) {
 try {
     Write-Host "=== DSH Obscura automatic setup ===" -ForegroundColor Cyan
     $dshRoot = Get-DshHome
-    $profileDir = Resolve-Profile -home $dshRoot -requested $Profile
+    $profileDir = Resolve-Profile -dshRoot $dshRoot -requested $Profile
     $configPath = Join-Path $profileDir "cordis.patch.yml"
     Write-Host "DSH profile: $(Split-Path -Leaf $profileDir)"
     if ($ObscuraPath) { if (-not (Test-Obscura $ObscuraPath)) { throw "Provided executable is missing or invalid: $ObscuraPath" }; $binary = (Resolve-Path -LiteralPath $ObscuraPath).Path }

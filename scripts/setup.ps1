@@ -99,8 +99,8 @@ function Set-ObscuraCommand([string]$config, [string]$exe) {
 }
 try {
     Write-Host "=== DSH Obscura automatic setup ===" -ForegroundColor Cyan
-    $home = Get-DshHome
-    $profileDir = Resolve-Profile -home $home -requested $Profile
+    $dshRoot = Get-DshHome
+    $profileDir = Resolve-Profile -home $dshRoot -requested $Profile
     $configPath = Join-Path $profileDir "cordis.patch.yml"
     Write-Host "DSH profile: $(Split-Path -Leaf $profileDir)"
     if ($ObscuraPath) { if (-not (Test-Obscura $ObscuraPath)) { throw "Provided executable is missing or invalid: $ObscuraPath" }; $binary = (Resolve-Path -LiteralPath $ObscuraPath).Path }
